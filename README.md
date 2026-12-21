@@ -1,6 +1,6 @@
 # Harvard College Bullet Point Resume Template (LaTeX)
 
-[![Open in Overleaf](https://img.shields.io/badge/Open%20in-Overleaf-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fraw.githubusercontent.com%2Fbatthanhvan%2Fharvard-resume-latex%2Fmaster%2Fmain.tex)
+[![Open in Overleaf](https://img.shields.io/badge/Open%20in-Overleaf-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fraw.githubusercontent.com%2Fbatthanhvan%2Fharvard-resume-latex%2Fmaster%2Fmain.tex&snip_name=harvard-resume-latex)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE)
 
 Like the Harvard College bullet-point resume template but prefer LaTeX over Word? This is the same template, rebuilt in LaTeX.
