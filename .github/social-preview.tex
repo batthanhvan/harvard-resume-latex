@@ -1,0 +1,54 @@
+% Social preview image for the GitHub repository (1280 x 640).
+% Build:  pdflatex social-preview.tex
+%         pdftoppm -png -r 72 -singlefile social-preview.pdf social-preview
+% Then upload social-preview.png in GitHub: Settings -> Social preview.
+\documentclass{article}
+\usepackage[paperwidth=1280bp, paperheight=640bp, margin=0pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault]{carlito}
+\usepackage{graphicx}
+\usepackage{tikz}
+\pagestyle{empty}
+
+\definecolor{bg}{HTML}{F6F8FA}
+\definecolor{ink}{HTML}{1F2328}
+\definecolor{muted}{HTML}{59636E}
+\definecolor{accent}{HTML}{47A141}
+
+% Font size with normal-looking word spaces at large sizes
+\newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont\spaceskip=0.3em plus 0.1em minus 0.05em\relax}
+
+\begin{document}
+\noindent
+\begin{tikzpicture}[x=1bp, y=1bp]
+  % background
+  \fill[bg] (0,0) rectangle (1280,640);
+
+  % resume preview on the right, cropped by the bottom edge
+  \begin{scope}
+    \clip (700,0) rectangle (1280,640);
+    \fill[black!12] (744,-6) rectangle (1236,600);          % soft shadow
+    \node[anchor=north west, inner sep=0pt, draw=black!15, line width=1bp]
+      at (738,594) {\includegraphics[width=492bp]{../preview.png}};
+  \end{scope}
+
+  % text on the left
+  \node[anchor=north west, text width=600bp, align=left, inner sep=0pt,
+        text=ink] at (72,520) {%
+    {\sz{24}{30}\color{accent}\bfseries LaTeX template\par}
+    \vspace{14bp}
+    {\sz{60}{66}\bfseries Harvard College\\Bullet Point Resume\par}
+    \vspace{26bp}
+    {\sz{28}{40}\color{muted}
+      Matches the official Word version\\
+      Open in Overleaf in one click\\
+      Free for your own resume\par}
+  };
+
+  % footer
+  \node[anchor=south west, inner sep=0pt, text=muted] at (72,56)
+    {\sz{22}{26}github.com/batthanhvan/harvard-resume-latex};
+  \node[anchor=south west, inner sep=0pt, text=muted] at (72,26)
+    {\sz{15}{18}Unofficial. Not affiliated with Harvard University.};
+\end{tikzpicture}
+\end{document}

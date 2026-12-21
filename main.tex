@@ -1,0 +1,205 @@
+% Harvard College Bullet Point Resume Template - LaTeX version
+% Unofficial: not affiliated with or endorsed by Harvard University.
+% Copyright (c) 2026 batthanhvan
+% License: CC BY-NC 4.0 (see LICENSE). Free for personal and non-commercial
+% use, including writing your own resume. Commercial use needs permission.
+
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[sfdefault]{carlito}       % same letter widths as Calibri
+\usepackage[margin=0.5in]{geometry}
+\usepackage{enumitem}
+% Word draws Calibri slightly wider than the font's own widths (about 0.2%).
+% Spacing letters by 2/1000 em gives the same line lengths and line breaks.
+% Word uses no ligatures, so none here either.
+\usepackage[protrusion=false, expansion=false, tracking=alltext]{microtype}
+\SetTracking[no ligatures={f}]{encoding=*}{2}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\raggedbottom
+\raggedright
+\frenchspacing
+\setlength{\parindent}{0pt}
+
+% Font size and line spacing. As in Word, line spacing follows the font
+% size: Calibri's single line is 1.2207 x the size, and Word uses 1.15 x that.
+\newcommand{\resumefontsize}{11bp}
+\newcommand{\linespacing}{1.15}
+\AtBeginDocument{\fontsize{\resumefontsize}%
+  {\dimexpr\linespacing\dimexpr1.2207\dimexpr\resumefontsize\relax\relax\relax}%
+  \selectfont}
+\setlength{\topskip}{\resumefontsize}
+
+% Line breaking as in Word: spaces never stretch or shrink and words are
+% never hyphenated.
+\AddToHook{selectfont}{\spaceskip=\fontdimen2\font\relax}
+\hyphenpenalty=10000
+% Word's widow and orphan control is off in this template
+\widowpenalty=0 \clubpenalty=0
+
+% ---------------------------------------------------------------------------
+% Building blocks (spacing values taken from the Word template)
+% ---------------------------------------------------------------------------
+
+% 1pt line under the text above it. Like Word's paragraph border, it
+% reaches 1.5pt past the margins. Optional argument: gap above the line.
+\newcommand{\rulebelow}[1][3pt]{\par\nobreak\vspace{#1}\nointerlineskip
+  \moveleft1.5pt\vbox{\hrule height 1pt width \dimexpr\linewidth+3pt\relax}%
+  \nointerlineskip}
+
+% Name at the top of the page
+\newcommand{\resumename}[1]{%
+  {\centering\rule{0pt}{15bp}\textbf{#1}\rulebelow[5pt]}\vspace{9pt}}
+
+% Contact line under the name (Word puts 2pt less space under it)
+\newcommand{\contactline}[1]{{\centering #1\par}\vspace{-2pt}}
+
+% Section heading. All spacing is built in: copy, move or delete whole
+% entries and whole sections (heading included) and the spacing follows.
+%   \resumesection{...}   Word's heading style for every section ...
+%   \resumesection*{...}  ... except Education, whose heading in Word has
+%                         less space under it. Keep the * on Education,
+%                         wherever you move it.
+\newif\iffirstentry
+\NewDocumentCommand{\resumesection}{s m}{%
+  \par\addvspace{6pt}\textbf{#2}\nobreak
+  \IfBooleanTF{#1}{\rulebelow[5pt]\nobreak\vspace{5.5pt}}%
+                  {\rulebelow\nobreak\vspace{10pt}}%
+  \firstentrytrue}
+
+% Space above an entry that follows another entry in the same section
+% (Word: 10pt after the last bullet). Education uses its own value.
+\newcommand{\defaultentrygap}{10bp}
+\let\nextentrygap\defaultentrygap
+
+% Each entry is a two-column table, as in Word, sized with Word's own
+% numbers: the table is a share of the text width, the date column a share
+% of the table, every cell has 5.4bp padding on each side, and the role
+% line has a 5.9bp right indent. So the columns follow the margins.
+\newlength{\tableshift}\newlength{\tablewidth}\newlength{\datecolumn}
+\newcommand{\entrytable}[7]{% shift, width, date share, name, place, role, dates
+  \setlength{\tableshift}{#1}\setlength{\tablewidth}{#2}%
+  \setlength{\datecolumn}{#3\tablewidth}%
+  \noindent\hspace*{\dimexpr\tableshift+5.4bp\relax}%
+  \begin{tabular}{@{}p{\dimexpr\tablewidth-\datecolumn-10.8bp\relax}%
+                  @{\hspace{10.8bp}}p{\dimexpr\datecolumn-10.8bp\relax}@{}}
+    \raggedright #4 & \raggedleft #5 \tabularnewline
+    \raggedright\advance\rightskip5.9bp\relax #6 & \raggedleft #7 \tabularnewline
+  \end{tabular}\par}
+
+% \entry[date column share]{name}{place}{role}{dates}
+% Word: the table is as wide as the text; the date column is 25.84% of it.
+\NewDocumentCommand{\entry}{O{0.2584} m m m m}{%
+  \par
+  \iffirstentry\firstentryfalse\else\addvspace{\nextentrygap}\vspace{2pt}\fi
+  \global\let\nextentrygap\defaultentrygap
+  \entrytable{0bp}{\linewidth}{#1}{#2}{#3}{#4}{#5}\vspace{2pt}}
+
+% \educationentry[date column share]{school}{place}{degree}{dates}
+% Word: the table is 100.84% of the text width and starts 4.5bp left of the
+% margin; the date column is 17.36% of it (Study Abroad: 24.8%, [0.248]).
+\NewDocumentCommand{\educationentry}{O{0.1736} m m m m}{%
+  \par
+  \iffirstentry\firstentryfalse\else\addvspace{\nextentrygap}\vspace{2pt}\fi
+  \gdef\nextentrygap{7.7pt}%
+  \entrytable{-4.5bp}{1.0084\linewidth}{#1}{#2}{#3}{#4}{#5}\vspace{2pt}}
+
+% Optional paragraphs after a school. Remove the whole block if unused.
+\newcommand{\educationdetails}[1]{%
+  #1\par\addvspace{8pt}\firstentrytrue}
+
+% A bullet with a right indent. Only one sample bullet uses it, to wrap
+% exactly as in Word. For your own bullets, use \item.
+% \indenteditem{right indent in bp}{text}
+\newcommand{\indenteditem}[2]{\item {\advance\rightskip#1bp\relax #2\par}}
+
+% Bullet lists: bullet 0.1in from the margin, text 0.35in from the margin
+% A list placed right under a section heading (like Skills) gets 3.5pt
+% more space above it, as in Word.
+\setlist[itemize]{nosep, leftmargin=0.35in, labelsep=0.175in, itemsep=0.55bp,
+  before=\raggedright\iffirstentry\vspace{3.5pt}\fi, after=\firstentryfalse}
+
+% Bullet points under an entry (7pt above, as in Word)
+\newenvironment{highlights}
+  {\begin{itemize}[before=\raggedright\vspace{7pt}]}
+  {\end{itemize}}
+
+% Small helper for the template's notes
+\newcommand{\note}{\textit{Note}}
+
+% ---------------------------------------------------------------------------
+\begin{document}
+
+% HOW TO EDIT: replace the text. To add a job, school or activity, copy a
+% whole block (from \entry or \educationentry down to the end of its
+% bullets) and paste it. To remove one, delete its whole block. Spacing
+% between blocks and sections is added automatically.
+
+\resumename{FirstName LastName}
+
+\contactline{Home or Campus Street Address \textbullet\ City, State Zip
+    \textbullet\ \href{mailto:youremail@college.harvard.edu}{youremail@college.harvard.edu}
+    \textbullet\ phone number}
+
+% ---------------------------------------------------------------------------
+\resumesection*{Education}
+
+\educationentry{\textbf{Harvard University}}{Cambridge, MA}
+{Degree, Concentration. GPA [\note: GPA is Optional]}{Graduation Date}
+\educationdetails{%
+  Thesis [\note: Optional]\par
+  Relevant Coursework: [\note: Optional. Awards and honors can also be listed here.]}
+
+\educationentry[0.248]{\textbf{Study Abroad} [Note: If Applicable]}{City, Country}
+{Study abroad coursework in [fill in the blank].}{Month Year – Month Year}
+
+\educationentry{\textbf{High School Name}}{City, State}
+{[Note: May include GPA, SAT/ACT scores, or academic honors an employer may want to know]}{Graduation Date}
+
+% ---------------------------------------------------------------------------
+\resumesection{Experience}
+
+\entry{\textbf{Organization}}{City, State (or remote)}
+{Position Title}{Month Year – Month Year}
+\begin{highlights}
+    \item Beginning with most recent position, describe your experience, skills, and resulting outcomes in bullet form.
+    \item Begin each line with an action verb and include details that will help the reader understand your accomplishments, skills, knowledge, abilities, or achievements.
+    \item Quantify where possible.
+    \item Do not use personal pronouns; each line should be a phrase rather than a full sentence.
+\end{highlights}
+
+\entry{\textbf{Organization}}{City, State (or remote)}
+{Position Title}{Month Year – Month Year}
+\begin{highlights}
+    \item With next-most recent position, describe your experience, skills, and resulting outcomes in bullet form.
+    \item Begin each line with an action verb and include details that will help the reader understand your accomplishments, skills, knowledge, abilities, or achievements.
+    \item Quantify where possible.
+    \item Do not use personal pronouns; each line should be a phrase rather than a full sentence.
+\end{highlights}
+
+% ---------------------------------------------------------------------------
+\resumesection{Leadership \& Activities}
+
+\entry{\textbf{Organization}}{City, State}
+{Position Title}{Month Year – Month Year}
+\begin{highlights}
+    \item This section can be formatted similarly to the Experience section, or you can omit descriptions for activities.
+    % In Word this sample bullet has a 53.2bp right indent. Use \item for yours.
+    \indenteditem{53.2}{If this section is more relevant to the opportunity you are applying for, consider moving this above your Experience section.}
+\end{highlights}
+
+% ---------------------------------------------------------------------------
+\resumesection{Skills \& Interests [Note: Optional]}
+
+\begin{itemize}
+    \item \textbf{Technical}: List computer software and programming languages and your level of fluency
+    \item \textbf{Language}: First foreign languages and your level of fluency
+    \item \textbf{Laboratory}: List scientific / research lab techniques or tools [If Applicable]
+    \item \textbf{Interests}: List activities you enjoy that may spark interview conversation
+\end{itemize}
+
+\end{document}

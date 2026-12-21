@@ -1,0 +1,13 @@
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Compiled CV
+/main.pdf
+
+# Word files (the original Harvard template is not redistributed here)
+*.docx
