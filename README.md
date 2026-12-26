@@ -1,5 +1,7 @@
 # Harvard College Bullet Point Resume Template (LaTeX)
 
+**English** | [Tiếng Việt](vietnamese/README.md)
+
 [![Open in Overleaf](https://img.shields.io/badge/Open%20in-Overleaf-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fraw.githubusercontent.com%2Fbatthanhvan%2Fharvard-resume-latex%2Fmaster%2Fmain.tex&snip_name=harvard-resume-latex)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE)
 
@@ -60,6 +62,8 @@ Like the Harvard College bullet-point resume template but prefer LaTeX over Word
 |---|---|
 | Windows | Double-click `build.cmd` |
 | macOS / Linux | Run `sh build.sh` |
+
+For the Vietnamese version, see [vietnamese/](vietnamese/README.md).
 
 ### Option 3: Your own copy on GitHub
 
