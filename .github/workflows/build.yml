@@ -21,14 +21,27 @@ jobs:
         with:
           root_file: main.tex
 
+      - name: Compile vietnamese/main.tex
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: vietnamese
+          root_file: main.tex
+
+      - name: Name the Vietnamese PDF
+        run: cp vietnamese/main.pdf main_vi.pdf
+
       - name: Upload PDF
         uses: actions/upload-artifact@v4
         with:
           name: resume-pdf
-          path: main.pdf
+          path: |
+            main.pdf
+            main_vi.pdf
 
       - name: Attach PDF to release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: main.pdf
+          files: |
+            main.pdf
+            main_vi.pdf

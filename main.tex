@@ -9,14 +9,22 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel}
-\usepackage[sfdefault]{carlito}       % same letter widths as Calibri
+\usepackage[sfdefault,lf,t]{carlito}  % same letter widths as Calibri
+% The Word template uses no kerning and no ligatures such as "fi". Switch both
+% off when a font loads, except for the characters that start the usual LaTeX
+% input for dashes and quotes: - (also 21, the en dash inside ---), ` and '.
+\newcount\charnumber
+\newcommand{\nokerning}{\charnumber=0
+  \loop
+    \ifnum\charnumber=`\- \else \ifnum\charnumber=21 \else
+    \ifnum\charnumber=`\` \else \ifnum\charnumber=`\' \else
+      \tagcode\font\charnumber=-1
+    \fi\fi\fi\fi
+  \ifnum\charnumber<255 \advance\charnumber by 1 \repeat}
+\LoadFontDefinitionFile{T1}{Crlt-TLF}
+\DeclareFontFamily{T1}{Crlt-TLF}{\nokerning}
 \usepackage[margin=0.5in]{geometry}
 \usepackage{enumitem}
-% Word draws Calibri slightly wider than the font's own widths (about 0.2%).
-% Spacing letters by 2/1000 em gives the same line lengths and line breaks.
-% Word uses no ligatures, so none here either.
-\usepackage[protrusion=false, expansion=false, tracking=alltext]{microtype}
-\SetTracking[no ligatures={f}]{encoding=*}{2}
 \usepackage[hidelinks]{hyperref}
 
 \pagestyle{empty}
@@ -45,18 +53,26 @@
 % Building blocks (spacing values taken from the Word template)
 % ---------------------------------------------------------------------------
 
+% As in Word, line positions never depend on the letters in the line (accents,
+% capitals, descenders): \linetop gives a line a fixed height, and \rulebelow
+% measures from the baseline.
+\newcommand{\linetop}{\leavevmode\rule{0pt}{10.8bp}}
+% Under an entry table there is 2.95pt too much space for such a line. Only a
+% table is this deep below its baseline; a line of text is under 5pt.
+\newcommand{\aftertable}{\ifdim\prevdepth>6pt\kern-2.95pt\fi}
+
 % 1pt line under the text above it. Like Word's paragraph border, it
-% reaches 1.5pt past the margins. Optional argument: gap above the line.
-\newcommand{\rulebelow}[1][3pt]{\par\nobreak\vspace{#1}\nointerlineskip
+% reaches 1.5pt past the margins.
+\newcommand{\rulebelow}{\par\nobreak\kern-\prevdepth\vspace{5pt}\nointerlineskip
   \moveleft1.5pt\vbox{\hrule height 1pt width \dimexpr\linewidth+3pt\relax}%
   \nointerlineskip}
 
 % Name at the top of the page
 \newcommand{\resumename}[1]{%
-  {\centering\rule{0pt}{15bp}\textbf{#1}\rulebelow[5pt]}\vspace{9pt}}
+  {\centering\rule{0pt}{15bp}\textbf{#1}\rulebelow}\vspace{5.74pt}}
 
 % Contact line under the name (Word puts 2pt less space under it)
-\newcommand{\contactline}[1]{{\centering #1\par}\vspace{-2pt}}
+\newcommand{\contactline}[1]{{\centering\linetop #1\par}\vspace{-2pt}}
 
 % Section heading. All spacing is built in: copy, move or delete whole
 % entries and whole sections (heading included) and the spacing follows.
@@ -66,9 +82,8 @@
 %                         wherever you move it.
 \newif\iffirstentry
 \NewDocumentCommand{\resumesection}{s m}{%
-  \par\addvspace{6pt}\textbf{#2}\nobreak
-  \IfBooleanTF{#1}{\rulebelow[5pt]\nobreak\vspace{5.5pt}}%
-                  {\rulebelow\nobreak\vspace{10pt}}%
+  \par\addvspace{6pt}\aftertable\linetop\textbf{#2}\rulebelow\nobreak
+  \IfBooleanTF{#1}{\vspace{5.66pt}}{\vspace{9.72pt}}%
   \firstentrytrue}
 
 % Space above an entry that follows another entry in the same section
@@ -110,7 +125,7 @@
 
 % Optional paragraphs after a school. Remove the whole block if unused.
 \newcommand{\educationdetails}[1]{%
-  #1\par\addvspace{8pt}\firstentrytrue}
+  \aftertable\linetop #1\par\addvspace{8pt}\firstentrytrue}
 
 % A bullet with a right indent. Only one sample bullet uses it, to wrap
 % exactly as in Word. For your own bullets, use \item.
@@ -118,14 +133,14 @@
 \newcommand{\indenteditem}[2]{\item {\advance\rightskip#1bp\relax #2\par}}
 
 % Bullet lists: bullet 0.1in from the margin, text 0.35in from the margin
-% A list placed right under a section heading (like Skills) gets 3.5pt
-% more space above it, as in Word.
-\setlist[itemize]{nosep, leftmargin=0.35in, labelsep=0.175in, itemsep=0.55bp,
-  before=\raggedright\iffirstentry\vspace{3.5pt}\fi, after=\firstentryfalse}
+% A list placed right under a section heading (like Skills) gets a little
+% more space above it, measured from Word.
+\setlist[itemize]{nosep, label=\linetop\textbullet, leftmargin=0.35in, labelsep=0.175in, itemsep=0.55bp,
+  before=\raggedright\aftertable\iffirstentry\vspace{0.56pt}\fi, after=\firstentryfalse}
 
-% Bullet points under an entry (7pt above, as in Word)
+% Bullet points under an entry (space above measured from Word)
 \newenvironment{highlights}
-  {\begin{itemize}[before=\raggedright\vspace{7pt}]}
+  {\begin{itemize}[before=\raggedright\aftertable\vspace{6.58pt}]}
   {\end{itemize}}
 
 % Small helper for the template's notes

@@ -1,8 +1,12 @@
 # Build main.pdf and refresh preview.png (Windows / PowerShell).
 # Easiest: double-click build.cmd (it runs this script for you).
+# Vietnamese version: "build.cmd vi" or "build.ps1 vi".
+
+param([ValidateSet('en', 'vi')][string]$Lang = 'en')
 
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
+if ($Lang -eq 'vi') { Set-Location vietnamese }
 
 if (-not (Get-Command pdflatex -ErrorAction SilentlyContinue)) {
     Write-Host 'pdflatex was not found, so LaTeX is not installed (or not on PATH yet).' -ForegroundColor Red

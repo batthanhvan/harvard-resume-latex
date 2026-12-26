@@ -8,6 +8,7 @@
 
 # Compiled CV
 /main.pdf
+/vietnamese/main.pdf
 
 # Word files (the original Harvard template is not redistributed here)
 *.docx

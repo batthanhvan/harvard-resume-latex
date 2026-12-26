@@ -1,0 +1,205 @@
+% Harvard College Bullet Point Resume Template - bản LaTeX tiếng Việt
+% Không chính thức: không liên kết với, không được Harvard University bảo trợ.
+% Copyright (c) 2026 batthanhvan
+% Giấy phép: CC BY-NC 4.0 (xem LICENSE). Miễn phí cho mục đích cá nhân và phi
+% thương mại, gồm cả việc viết CV của bạn. Dùng thương mại cần xin phép.
+%
+% Biên dịch bằng pdfLaTeX.
+
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}              % bảng mã tiếng Việt
+\usepackage{tgheros}                  % font gần giống Arial, có sẵn tiếng Việt
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks, pdflang=vi]{hyperref}
+
+\pagestyle{empty}
+\raggedbottom
+\raggedright
+\frenchspacing
+\setlength{\parindent}{0pt}
+
+% Font size and line spacing. This font is wider than Calibri, so 10bp here
+% takes about the same width as 11bp in the Word template. The distance
+% between lines is Word's: Calibri's line (1.2207 x 11bp) x 1.15.
+\newcommand{\resumefontsize}{10bp}
+\newcommand{\linespacing}{1.15}
+\AtBeginDocument{\fontsize{\resumefontsize}%
+  {\dimexpr\linespacing\dimexpr13.4277bp\relax\relax}%
+  \selectfont}
+\setlength{\topskip}{\resumefontsize}
+
+% Line breaking as in Word: spaces never stretch or shrink and words are
+% never hyphenated.
+\AddToHook{selectfont}{\spaceskip=\fontdimen2\font\relax}
+\hyphenpenalty=10000
+% Word's widow and orphan control is off in this template
+\widowpenalty=0 \clubpenalty=0
+
+% ---------------------------------------------------------------------------
+% Building blocks (spacing values taken from the Word template)
+% ---------------------------------------------------------------------------
+
+% As in Word, line positions never depend on the letters in the line (accents,
+% capitals, descenders): \linetop gives a line a fixed height, and \rulebelow
+% measures from the baseline.
+\newcommand{\linetop}{\leavevmode\rule{0pt}{10.8bp}}
+% Under an entry table there is 2.95pt too much space for such a line. Only a
+% table is this deep below its baseline; a line of text is under 5pt.
+\newcommand{\aftertable}{\ifdim\prevdepth>6pt\kern-2.95pt\fi}
+
+% 1pt line under the text above it. Like Word's paragraph border, it
+% reaches 1.5pt past the margins.
+\newcommand{\rulebelow}{\par\nobreak\kern-\prevdepth\vspace{5pt}\nointerlineskip
+  \moveleft1.5pt\vbox{\hrule height 1pt width \dimexpr\linewidth+3pt\relax}%
+  \nointerlineskip}
+
+% Name at the top of the page
+\newcommand{\resumename}[1]{%
+  {\centering\rule{0pt}{15bp}\textbf{#1}\rulebelow}\vspace{5.74pt}}
+
+% Contact line under the name (Word puts 2pt less space under it)
+\newcommand{\contactline}[1]{{\centering\linetop #1\par}\vspace{-2pt}}
+
+% Section heading. All spacing is built in: copy, move or delete whole
+% entries and whole sections (heading included) and the spacing follows.
+%   \resumesection{...}   Word's heading style for every section ...
+%   \resumesection*{...}  ... except Education, whose heading in Word has
+%                         less space under it. Keep the * on Education,
+%                         wherever you move it.
+\newif\iffirstentry
+\NewDocumentCommand{\resumesection}{s m}{%
+  \par\addvspace{6pt}\aftertable\linetop\textbf{#2}\rulebelow\nobreak
+  \IfBooleanTF{#1}{\vspace{5.66pt}}{\vspace{9.72pt}}%
+  \firstentrytrue}
+
+% Space above an entry that follows another entry in the same section
+% (Word: 10pt after the last bullet). Education uses its own value.
+\newcommand{\defaultentrygap}{10bp}
+\let\nextentrygap\defaultentrygap
+
+% Each entry is a two-column table, as in Word, sized with Word's own
+% numbers: the table is a share of the text width, the date column a share
+% of the table, every cell has 5.4bp padding on each side, and the role
+% line has a 5.9bp right indent. So the columns follow the margins.
+\newlength{\tableshift}\newlength{\tablewidth}\newlength{\datecolumn}
+\newcommand{\entrytable}[7]{% shift, width, date share, name, place, role, dates
+  \setlength{\tableshift}{#1}\setlength{\tablewidth}{#2}%
+  \setlength{\datecolumn}{#3\tablewidth}%
+  \noindent\hspace*{\dimexpr\tableshift+5.4bp\relax}%
+  \begin{tabular}{@{}p{\dimexpr\tablewidth-\datecolumn-10.8bp\relax}%
+                  @{\hspace{10.8bp}}p{\dimexpr\datecolumn-10.8bp\relax}@{}}
+    \raggedright #4 & \raggedleft #5 \tabularnewline
+    \raggedright\advance\rightskip5.9bp\relax #6 & \raggedleft #7 \tabularnewline
+  \end{tabular}\par}
+
+% \entry[date column share]{name}{place}{role}{dates}
+% Word: the table is as wide as the text; the date column is 25.84% of it.
+\NewDocumentCommand{\entry}{O{0.2584} m m m m}{%
+  \par
+  \iffirstentry\firstentryfalse\else\addvspace{\nextentrygap}\vspace{2pt}\fi
+  \global\let\nextentrygap\defaultentrygap
+  \entrytable{0bp}{\linewidth}{#1}{#2}{#3}{#4}{#5}\vspace{2pt}}
+
+% \educationentry[date column share]{school}{place}{degree}{dates}
+% Word: the table is 100.84% of the text width and starts 4.5bp left of the
+% margin; the date column is 17.36% of it (Study Abroad: 24.8%, [0.248]).
+\NewDocumentCommand{\educationentry}{O{0.1736} m m m m}{%
+  \par
+  \iffirstentry\firstentryfalse\else\addvspace{\nextentrygap}\vspace{2pt}\fi
+  \gdef\nextentrygap{7.7pt}%
+  \entrytable{-4.5bp}{1.0084\linewidth}{#1}{#2}{#3}{#4}{#5}\vspace{2pt}}
+
+% Optional paragraphs after a school. Remove the whole block if unused.
+\newcommand{\educationdetails}[1]{%
+  \aftertable\linetop #1\par\addvspace{8pt}\firstentrytrue}
+
+% Bullet lists: bullet 0.1in from the margin, text 0.35in from the margin
+% A list placed right under a section heading (like Skills) gets a little
+% more space above it, measured from Word.
+\setlist[itemize]{nosep, label=\linetop\textbullet, leftmargin=0.35in, labelsep=0.175in, itemsep=0.55bp,
+  before=\raggedright\aftertable\iffirstentry\vspace{0.56pt}\fi, after=\firstentryfalse}
+
+% Bullet points under an entry (space above measured from Word)
+\newenvironment{highlights}
+  {\begin{itemize}[before=\raggedright\aftertable\vspace{6.58pt}]}
+  {\end{itemize}}
+
+% Chữ "Lưu ý" trong phần mẫu
+\newcommand{\note}{\textit{Lưu ý}}
+
+% ---------------------------------------------------------------------------
+\begin{document}
+
+% CÁCH SỬA: thay chữ mẫu bằng thông tin của bạn. Muốn thêm một công việc,
+% trường học hoặc hoạt động, hãy chép nguyên một khối (từ \entry hoặc
+% \educationentry đến hết các gạch đầu dòng) rồi dán xuống dưới. Muốn bỏ thì
+% xóa nguyên khối. Khoảng cách giữa các khối và các mục được tự động căn.
+% Ký tự đặc biệt cần thêm \ phía trước: \% \& \$ \# \_
+
+\resumename{Họ và Tên}
+
+\contactline{Địa chỉ \textbullet\ Phường/Xã, Tỉnh/Thành phố
+    \textbullet\ \href{mailto:email@example.com}{email@example.com}
+    \textbullet\ Số điện thoại}
+
+% ---------------------------------------------------------------------------
+\resumesection*{Học vấn}
+
+\educationentry{\textbf{Tên trường đại học}}{Thành phố}
+{Bằng cấp, Chuyên ngành. GPA [\note: Không bắt buộc]}{MM/YYYY}
+\educationdetails{%
+  Khóa luận tốt nghiệp [\note: Không bắt buộc]\par
+  Môn học liên quan: [\note: Không bắt buộc. Có thể ghi thêm giải thưởng, học bổng tại đây.]}
+
+\educationentry[0.248]{\textbf{Du học / Trao đổi sinh viên} [Lưu ý: Nếu có]}{Thành phố, Quốc gia}
+{Chương trình học về [điền nội dung].}{MM/YYYY – MM/YYYY}
+
+\educationentry{\textbf{Tên trường THPT}}{Tỉnh/Thành phố}
+{[Lưu ý: Có thể ghi GPA, điểm SAT/ACT hoặc thành tích mà nhà tuyển dụng quan tâm]}{MM/YYYY}
+
+% ---------------------------------------------------------------------------
+\resumesection{Kinh nghiệm}
+
+\entry{\textbf{Tên công ty / Tổ chức}}{Thành phố (hoặc từ xa)}
+{Chức danh}{MM/YYYY – MM/YYYY}
+\begin{highlights}
+    \item Bắt đầu từ vị trí gần đây nhất, dùng gạch đầu dòng để mô tả kinh nghiệm, kỹ năng và kết quả đạt được.
+    \item Mở đầu mỗi dòng bằng một động từ hành động, kèm chi tiết giúp người đọc hiểu rõ thành tích, kỹ năng, kiến thức và năng lực của bạn.
+    \item Đưa ra số liệu cụ thể khi có thể.
+    \item Không dùng đại từ nhân xưng; mỗi dòng nên là một cụm từ thay vì một câu hoàn chỉnh.
+\end{highlights}
+
+\entry{\textbf{Tên công ty / Tổ chức}}{Thành phố (hoặc từ xa)}
+{Chức danh}{MM/YYYY – MM/YYYY}
+\begin{highlights}
+    \item Tiếp tục với vị trí liền trước đó, mô tả kinh nghiệm, kỹ năng và kết quả đạt được.
+    \item Mở đầu mỗi dòng bằng một động từ hành động, kèm chi tiết giúp người đọc hiểu rõ thành tích, kỹ năng, kiến thức và năng lực của bạn.
+    \item Đưa ra số liệu cụ thể khi có thể.
+    \item Không dùng đại từ nhân xưng; mỗi dòng nên là một cụm từ thay vì một câu hoàn chỉnh.
+\end{highlights}
+
+% ---------------------------------------------------------------------------
+\resumesection{Lãnh đạo \& Hoạt động}
+
+\entry{\textbf{Tên tổ chức / Câu lạc bộ}}{Thành phố}
+{Vai trò}{MM/YYYY – MM/YYYY}
+\begin{highlights}
+    \item Trình bày tương tự mục Kinh nghiệm, hoặc chỉ liệt kê hoạt động mà không cần mô tả.
+    \item Nếu mục này phù hợp hơn với vị trí ứng tuyển, hãy cân nhắc chuyển lên trên mục Kinh nghiệm.
+\end{highlights}
+
+% ---------------------------------------------------------------------------
+\resumesection{Kỹ năng \& Sở thích [Lưu ý: Không bắt buộc]}
+
+\begin{itemize}
+    \item \textbf{Tin học}: Liệt kê phần mềm, ngôn ngữ lập trình và mức độ thành thạo
+    \item \textbf{Ngoại ngữ}: Liệt kê ngoại ngữ và mức độ thành thạo
+    \item \textbf{Phòng thí nghiệm}: Liệt kê kỹ thuật, công cụ nghiên cứu khoa học [Nếu có]
+    \item \textbf{Sở thích}: Liệt kê hoạt động bạn yêu thích, có thể gợi chuyện khi phỏng vấn
+\end{itemize}
+
+\end{document}
